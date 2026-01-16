@@ -1,0 +1,37 @@
+{{define "jobs_list"}}
+{{template "base" .}}
+{{end}}
+
+{{define "content"}}
+<div class="card">
+    <h2>Localization Jobs</h2>
+    <a href="/jobs/new" class="btn">Create New Job</a>
+    
+    {{if .Jobs}}
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Source → Target</th>
+                <th>Status</th>
+                <th>Created</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{range .Jobs}}
+            <tr>
+                <td><code>{{.ID}}</code></td>
+                <td>{{.SourceLang}} → {{.TargetLang}}</td>
+                <td><span class="status-badge status-{{.Status}}">{{.Status}}</span></td>
+                <td>{{.CreatedAt.Format "2006-01-02 15:04"}}</td>
+                <td><a href="/jobs/{{.ID}}" class="btn btn-secondary">View</a></td>
+            </tr>
+            {{end}}
+        </tbody>
+    </table>
+    {{else}}
+    <p>No jobs yet. <a href="/jobs/new">Create your first job</a>.</p>
+    {{end}}
+</div>
+{{end}}
